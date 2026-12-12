@@ -1,0 +1,21 @@
+name: Company operations gate
+on:
+  pull_request:
+    paths:
+      - 'company/**'
+      - '.github/workflows/company-operations.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'company/**'
+      - '.github/workflows/company-operations.yml'
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s company -p 'test_*.py' -v
